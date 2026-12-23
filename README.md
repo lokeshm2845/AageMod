@@ -3,6 +3,8 @@
 **Road Safety Hackathon 2027 · Theme 1: Safer Speeds on Rural Roads and Highways**
 **Team Vertex Victors:** Parth Bhoi (team leader), Lokesh Magare · SVKM's NMIMS MPSTME, Shirpur
 
+**▶ Try it live: [aagemod.vercel.app](https://aagemod.vercel.app)** · [Demo video](https://aagemod.vercel.app/media/AageMod_Demo_Video.mp4) · [Pitch deck](https://aagemod.vercel.app/media/AageMod_Pitch_Deck.pdf) · [Idea submission](https://aagemod.vercel.app/media/AageMod_Idea_Submission.pdf)
+
 > *"Aage mod hai"* (there's a bend ahead) is painted on a thousand Indian ghat roads, usually after
 > someone has died there. AageMod finds those bends, and the village stretches and long descents, **before**
 > the crashes do, using only free open map data. It tells the district engineer exactly which low-cost
@@ -229,11 +231,11 @@ length, so a full state audit is minutes of computing.
 
 ## 7. Demo and pitch links
 
-* **Live web app:** `<<paste Vercel link here>>` (runs in any browser; nothing to install)
-* **Source code:** `<<paste GitHub link here>>`
-* **Demo video (≤ 2 min):** `<<paste Google Drive link here>>`
-* **Pitch deck:** `<<paste Google Drive link here>>`
-* **Idea submission:** `<<paste Google Drive link here>>`
+* **Live web app:** [aagemod.vercel.app](https://aagemod.vercel.app) (runs in any browser; nothing to install)
+* **Source code:** [github.com/lokeshm2845/AageMod](https://github.com/lokeshm2845/AageMod)
+* **Demo video (1:58):** [aagemod.vercel.app/media/AageMod_Demo_Video.mp4](https://aagemod.vercel.app/media/AageMod_Demo_Video.mp4)
+* **Pitch deck (PDF, 10 slides):** [aagemod.vercel.app/media/AageMod_Pitch_Deck.pdf](https://aagemod.vercel.app/media/AageMod_Pitch_Deck.pdf)
+* **Idea submission (PDF, 3 pages):** [aagemod.vercel.app/media/AageMod_Idea_Submission.pdf](https://aagemod.vercel.app/media/AageMod_Idea_Submission.pdf)
 
 ## 8. Team: Vertex Victors
 
