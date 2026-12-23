@@ -1,0 +1,17 @@
+key,item,unit,unit_cost_inr,basis
+curve_sign,Curve / hairpin warning sign (900 mm triangle with post),each,7500,IRC:67 sign; indicative supply+fix rate
+advisory_plate,Advisory speed plate under warning sign,each,3500,IRC:67 supplementary plate; indicative
+chevron,Chevron board (double-faced; retro-reflective; on post),each,7000,IRC:67 chevron; indicative supply+fix rate
+rrpm,Road stud / cat's eye (RRPM; retro-reflective),each,350,IRC:35 / MoRTH 800-series; indicative
+lines,Thermoplastic centre + edge lines (3 lines),metre of road,180,IRC:35 marking; ~0.3 m2 per metre of road
+bar_markings,Transverse bar markings / rumble strip set (6 bars),set,25000,IRC:99 traffic calming; indicative
+delineator,Flexible roadside delineator post,each,1200,IRC:79 delineators; indicative
+speed_limit_sign,Speed limit sign (900 mm circular with post),each,7000,IRC:67 mandatory sign; indicative
+gateway_sign,Village gateway board (name + speed limit),each,15000,Indicative fabricated board
+blinker,Solar LED amber flashing beacon,each,30000,Indicative market rate
+zebra,Zebra crossing + pedestrian warning signs (both sides),each,40000,IRC:103 pedestrian facilities; indicative
+side_road_sign,Side road / junction ahead warning sign,each,7500,IRC:67 sign; indicative
+stop_sign,STOP sign + stop line on the side road,each,9000,IRC:67 sign + IRC:35 marking; indicative
+low_gear_sign,'Steep descent - use low gear' sign,each,7500,IRC:67 sign; indicative
+brake_check_bay,Brake-check / cooling lay-by at top of descent (gravel bay + signs),each,500000,Indicative; needs site design
+crash_barrier,Metal beam (W-beam) crash barrier on valley side,metre,5500,IRC:119 barriers; indicative; site check needed

@@ -1,0 +1,29 @@
+{
+  "id": "nh157_kalinga_ghat",
+  "name": "NH-157 through Kalinga Ghat",
+  "state": "Odisha",
+  "districts": [
+    "Kandhamal",
+    "Ganjam"
+  ],
+  "road_ref": "NH157",
+  "bbox": [
+    19.93,
+    84.2,
+    20.43,
+    84.6
+  ],
+  "terrain": "hilly",
+  "desired_speed_kmh": 70,
+  "village_target_speed_kmh": 40,
+  "notes": "Two-lane National Highway between the Phulbani plateau and the Ganjam plains. The ghat section south-east of Kalinga village has a history of bus rollovers and brake-failure crashes (2020, 2021, 2022, 2025 news reports).",
+  "figure": {
+    "ghat_km": [
+      41.5,
+      49.6
+    ],
+    "ghat_name": "Kalinga Ghat descent",
+    "start_label": "towards Phulbani",
+    "end_label": "towards Bhanjanagar / Berhampur"
+  }
+}

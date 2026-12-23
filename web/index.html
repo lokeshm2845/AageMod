@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AageMod: safe speeds for rural highways</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 4l7 8-7 8M12 4l7 8-7 8" fill="none" stroke="#10213a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Aage<span>Mod</span></div>
+    </div>
+    <div class="brand-tag">The road tells you its safe speed</div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-view="audit">Engineer audit</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="copilot">Driver co-pilot</button>
+  </nav>
+  <div class="spacer"></div>
+  <select id="corridor" class="corridor-select" aria-label="Corridor"></select>
+  <div class="team">Team Vertex Victors</div>
+</header>
+
+<!-- ============================================ ENGINEER AUDIT -->
+<main id="audit" class="view active">
+  <div id="auditMap"></div>
+  <section id="profileWrap">
+    <div class="profile-title">
+      <span id="profileTitle">Speed and elevation profile</span>
+      <span class="profile-legend">
+        <span><i style="background:#8a8a8a"></i>Free speed</span>
+        <span><i style="background:#257de0"></i>Advisory speed</span>
+        <span><i style="background:#9dc8f7;height:8px"></i>Elevation</span>
+      </span>
+    </div>
+    <svg id="profile" class="chart" width="100%" height="190"></svg>
+    <div id="tip" class="tip"></div>
+  </section>
+  <aside id="auditSide">
+    <div class="kpis" id="kpis"></div>
+    <div class="sevbar" id="sevChips"></div>
+    <div class="filters" id="kindChips"></div>
+    <div class="list" id="list"></div>
+    <div class="detail" id="detail"></div>
+    <div class="side-foot">
+      <span id="footNote">Data: OpenStreetMap, SRTM</span>
+      <button class="btn ghost" id="exportBtn">Download work order (CSV)</button>
+    </div>
+  </aside>
+</main>
+
+<!-- ============================================ DRIVER CO-PILOT -->
+<main id="copilot" class="view">
+  <div id="pilotMap"></div>
+  <section class="hud">
+    <div id="alert" class="alert idle">
+      <div class="sign" id="alertSign">–</div>
+      <div>
+        <div class="en" id="alertEn">Press Start to drive the corridor</div>
+        <div class="hi" id="alertHi">आगे मोड़ है? AageMod पहले बताएगा।</div>
+        <div class="or" id="alertOr"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Two buses, same road, same start</h4>
+      <div class="dual">
+        <div class="drv bad" id="drvA">
+          <div class="who"><span class="dot" style="background:#ff7b7c"></span>No warning (today)</div>
+          <div class="spd"><span id="spdA">0</span><small>km/h</small></div>
+          <div class="sub" id="subA"></div>
+        </div>
+        <div class="drv ai" id="drvB">
+          <div class="who"><span class="dot" style="background:#f2a600"></span>With AageMod co-pilot</div>
+          <div class="spd"><span id="spdB">0</span><small>km/h</small></div>
+          <div class="sub" id="subB"></div>
+        </div>
+      </div>
+      <div class="nexthaz" style="margin-top:10px"><span id="nextHaz">Next hazard: –</span><span id="kmNow">km 0.0</span></div>
+      <div class="progress"><div id="prog"></div></div>
+    </div>
+
+    <div class="card">
+      <h4>Curves entered faster than they can safely carry</h4>
+      <div class="score">
+        <div class="bad"><div class="n" id="scoreA">0</div><div class="cap">No warning</div></div>
+        <div class="ai"><div class="n" id="scoreB">0</div><div class="cap">With AageMod</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Drive settings</h4>
+      <div class="controls">
+        <label>Vehicle
+          <select id="vehicle">
+            <option value="bus" selected>Bus (free speed 60 km/h)</option>
+            <option value="truck">Truck (55 km/h)</option>
+            <option value="car">Car (70 km/h)</option>
+          </select>
+        </label>
+        <label>Start from
+          <select id="startAt"></select>
+        </label>
+        <label>Simulation speed
+          <select id="simSpeed">
+            <option value="1">1x real time</option>
+            <option value="4">4x</option>
+            <option value="10" selected>10x</option>
+            <option value="25">25x</option>
+          </select>
+        </label>
+        <label>Voice
+          <select id="voice">
+            <option value="hi" selected>हिन्दी + English</option>
+            <option value="en">English only</option>
+            <option value="off">Muted</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn amber" id="startBtn">Start drive</button>
+        <button class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Trip log</h4>
+      <div class="log" id="log"></div>
+    </div>
+    <p class="disclaimer">Simulation, not a field result. Both buses follow the same road geometry from OpenStreetMap.
+      The no-warning driver sees a curve only 70 m ahead, reacts in 1.5 s and brakes at 3 m/s². The co-pilot driver gets a spoken
+      warning early enough to slow at a comfortable 1.5 m/s². Odia text is a draft translation pending review by a native speaker.</p>
+  </section>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
